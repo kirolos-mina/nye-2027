@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>إزاي تعدّل الموقع</title>
+<style>
+  :root { --ink:#2b2119; --soft:#6b5d4c; --gold:#b98f45; --line:#e4d9c4; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 26px 20px 60px;
+    background: #fdfaf3; color: var(--ink);
+    font-family: system-ui, "Segoe UI", Tahoma, sans-serif;
+    line-height: 1.95; font-size: 16px;
+  }
+  main { max-width: 680px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  h2 { font-size: 18px; margin: 34px 0 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+  p, li { color: var(--soft); }
+  b { color: var(--ink); }
+  code {
+    background: #f1e9d8; border-radius: 6px; padding: 1px 6px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px;
+    direction: ltr; display: inline-block;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14.5px; }
+  th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--ink); font-weight: 600; background: #f8f1e2; }
+  td code { font-size: 13px; }
+  .note { background: #fff6e4; border: 1px solid #eddcb8; border-radius: 12px; padding: 14px 16px; margin: 16px 0; }
+  .note b { color: #8a6a2a; }
+  ol, ul { padding-inline-start: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>إزاي تعدّل الموقع</h1>
+  <p>كل الكلام والصورة والأغنية في ملف واحد اسمه <code>content.json</code>. تعدّله من جيت هب من الموبايل، والموقع بيتحدّث لوحده بعد دقيقة.</p>
+
+  <h2>١) تعدّل الكلام</h2>
+  <ol>
+    <li>افتح الريبو بتاع الموقع على جيت هب.</li>
+    <li>دوس على <code>content.json</code>.</li>
+    <li>دوس على علامة القلم ✏️ فوق يمين.</li>
+    <li>غيّر النص اللي بين علامات التنصيص. <b>متمسحش علامات التنصيص ولا الفاصلة اللي بعدها.</b></li>
+    <li>دوس <b>Commit changes</b>. استنى دقيقة وافتح الموقع.</li>
+  </ol>
+
+  <h2>الحقول</h2>
+  <table>
+    <tr><th>الحقل</th><th>معناه</th></tr>
+    <tr><td><code>meta.recipient</code></td><td>الاسم اللي بيظهر في أول صفحة.</td></tr>
+    <tr><td><code>meta.newYear</code></td><td>ميعاد الانقلاب: <code>2027-01-01T00:00:00+02:00</code>. سيبها زي ما هي إلا لو عايز وقت تاني.</td></tr>
+    <tr><td><code>cover.script</code></td><td>الكلمة الإنجليزية اللي فوق (خط مائل).</td></tr>
+    <tr><td><code>cover.hint</code></td><td>السطر الصغير اللي تحت الاسم.</td></tr>
+    <tr><td><code>countdown.label</code></td><td>العنوان اللي فوق العدّاد.</td></tr>
+    <tr><td><code>countdown.note</code></td><td>السطر اللي تحت العدّاد.</td></tr>
+    <tr><td><code>reveal.title</code></td><td>عنوان الرسالة اللي على الورقة.</td></tr>
+    <tr><td><code>reveal.body</code></td><td>نص الرسالة. كل سطر جديد = فقرة جديدة. عشان تنزل سطر جديد اكتب <code>\n</code> أو اعمل Enter جوه النص (لازم يكون مكتوب كده: <code>"سطر أول\nسطر تاني"</code>).</td></tr>
+    <tr><td><code>reveal.after</code></td><td>سطر أخير صغير تحت الرسالة. سيبه فاضي لو مش عايزه.</td></tr>
+    <tr><td><code>photos</code></td><td>لستة الصور: <code>{"src": "photos/1.jpg", "caption": "تحت الصورة"}</code>. سيبها <code>[]</code> لو مش عايز صور.</td></tr>
+    <tr><td><code>song.title</code></td><td>اسم الأغنية اللي بيظهر على الزر.</td></tr>
+    <tr><td><code>song.youtubeId</code></td><td>كود الفيديو من يوتيوب: من لينك <code>youtube.com/watch?v=XXXX</code> الكود هو <code>XXXX</code>.</td></tr>
+    <tr><td><code>song.src</code></td><td>أو ملف صوت في الريبو، مثال <code>song.mp3</code>. لو حطيت الاتنين، الملف هو اللي بيشتغل.</td></tr>
+  </table>
+
+  <h2>٢) تضيف صور</h2>
+  <ol>
+    <li>في الريبو دوس <b>Add file</b> ← <b>Upload files</b>.</li>
+    <li>ارفع الصور، وخلي اسم الفولدر <code>photos/</code> (مثال: <code>photos/1.jpg</code>).</li>
+    <li>في <code>content.json</code> اكتب في <code>photos</code>:
+      <br><code>[{"src":"photos/1.jpg","caption":"كلام تحت الصورة"}]</code></li>
+  </ol>
+  <p>أحسن مقاس للصور طولية (زي 4:5)، ويفضّل تحت 300 كيلو للصورة عشان تفتح بسرعة.</p>
+
+  <h2>٣) تضيف الأغنية</h2>
+  <p>أسهل طريقة: يوتيوب. خد كود الفيديو وحطه في <code>song.youtubeId</code>، واكتب اسم الأغنية في <code>song.title</code>.</p>
+  <div class="note">
+    <b>مهم:</b> الموبايل مش بيسمح للموسيقى تشتغل لوحدها غير بعد لمسة من اللي فاتح الموقع. عشان كده أول صفحة فيها «دوسي في أي حتة» — اللمسة دي بتخلي الأغنية تشتغل لوحدها الساعة ١٢. لو الأغنية ما اشتغلتش، بيظهر زر <b>«شغّلي الأغنية»</b> وهي تدوس عليه.
+  </div>
+
+  <h2>٤) تعاين قبل ما تبعتها</h2>
+  <ul>
+    <li><code>?preview=1</code> — تشوف شكل الساعة ١٢ (الرسالة والصور) من غير ما تستنى.</li>
+    <li><code>?preview=countdown</code> — تشوف العدّاد حتى بعد ما الوقت يعدّي.</li>
+  </ul>
+  <p>مثال: <code>اللينك?preview=1</code></p>
+  <p>في وضع المعاينة بيظهر شريط صغير «نص مؤقت» لو الكلام لسه فيه أقواس <code>[ ]</code>. لما تمسح الأقواس واكتب كلامك، الشريط بيختفي.</p>
+
+  <h2>٥) خصوصية</h2>
+  <ul>
+    <li>الموقع معمول عشان محدش يلاقيه من البحث: فيه <code>noindex</code> وملف <code>robots.txt</code> بيقفل كل حاجة.</li>
+    <li>اللينك نفسه لو حد عنده يقدر يفتحه، زي أي لينك. ابعته لدودو بس، ومتنشرهوش في أي مكان.</li>
+    <li>الريبو على جيت هب عام، يعني الصور موجودة فيه. لو مش عايز كده، قولّي وأشيل الصور من الريبو.</li>
+  </ul>
+</main>
+</body>
+</html>

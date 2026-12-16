@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "recipient": "دودو",
+    "newYear": "2027-01-01T00:00:00+02:00",
+    "siteTitle": "Happy New Year"
+  },
+  "cover": {
+    "script": "Happy New Year",
+    "hint": "دوسي في أي حتة"
+  },
+  "countdown": {
+    "label": "باقي على السنة الجديدة",
+    "note": "الساعة ١٢ بالليل الرسالة هتفتح لوحدها",
+    "units": {
+      "days": "يوم",
+      "hours": "ساعة",
+      "minutes": "دقيقة",
+      "seconds": "ثانية"
+    }
+  },
+  "reveal": {
+    "script": "Happy New Year",
+    "title": "[العنوان — اكتبه انت]",
+    "body": "[هنا تكتب رسالة راس السنة بكلامك انت. كل سطر جديد بيطلع في سطر لوحده على الورقة. اكتب اللي انت حاسه بجد، وامسح الأقواس لما تخلص.]",
+    "after": ""
+  },
+  "photos": [],
+  "photoNote": "صورتك هنا",
+  "song": {
+    "title": "",
+    "artist": "",
+    "youtubeId": "",
+    "src": ""
+  },
+  "avatar": {
+    "src": "avatar.png",
+    "alt": "دودو"
+  },
+  "avatarNote": "صورتها هنا",
+  "closing": {
+    "src": "couple.jpg",
+    "caption": ""
+  }
+}

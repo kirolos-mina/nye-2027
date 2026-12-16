@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Happy New Year</title>
+<meta name="theme-color" content="#06070f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c1.2 6.1 5.2 10.1 11.3 11.3C21.2 14.5 17.2 18.5 16 24.6 14.8 18.5 10.8 14.5 4.7 13.3 10.8 12.1 14.8 8.1 16 2Z' fill='%23e9cf9a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&family=Tajawal:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-cover">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="aura" aria-hidden="true"></div>
+
+<main>
+
+  <!-- 1. cover: one tap, also unlocks audio for later -->
+  <section id="cover" class="screen cover">
+    <p class="year">2027</p>
+    <h1 class="script" id="cover-script">Happy New Year</h1>
+    <p class="name" id="cover-name">دودو</p>
+    <span class="rule" aria-hidden="true"></span>
+    <p class="hint" id="cover-hint">دوسي في أي حتة</p>
+    <span class="spark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
+        <path d="M12 1.6c.9 4.6 3.9 7.6 8.4 8.4-4.5.8-7.5 3.8-8.4 8.4-.9-4.6-3.9-7.6-8.4-8.4 4.5-.8 7.5-3.8 8.4-8.4Z" fill="currentColor"/>
+      </svg>
+    </span>
+  </section>
+
+  <!-- 2. countdown -->
+  <section id="countdown" class="screen countdown" hidden>
+    <p class="year">2027</p>
+    <h2 class="cd-label" id="cd-label">باقي على السنة الجديدة</h2>
+    <div class="cd-grid" id="cd-grid">
+      <div class="cd-cell"><span class="cd-num" id="cd-d">00</span><span class="cd-unit" id="u-d">يوم</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-h">00</span><span class="cd-unit" id="u-h">ساعة</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-m">00</span><span class="cd-unit" id="u-m">دقيقة</span></div>
+      <div class="cd-cell"><span class="cd-num" id="cd-s">00</span><span class="cd-unit" id="u-s">ثانية</span></div>
+    </div>
+    <p class="cd-note" id="cd-note">الساعة ١٢ بالليل الرسالة هتفتح لوحدها</p>
+  </section>
+
+  <!-- 3. the letter -->
+  <section id="reveal" class="screen reveal" hidden>
+    <div class="burst" aria-hidden="true"></div>
+    <p class="script reveal-script" id="reveal-script">Happy New Year</p>
+
+    <article class="letter">
+      <p class="draft" id="draft" hidden>نص مؤقت</p>
+      <h2 id="letter-title"></h2>
+      <div id="letter-body" class="letter-body"></div>
+      <p id="letter-after" class="letter-after"></p>
+    </article>
+
+    <section class="photos" id="photos" aria-label="صور"></section>
+
+    <figure class="closing" id="closing" hidden>
+      <img id="closing-img" alt="">
+      <figcaption id="closing-cap"></figcaption>
+    </figure>
+
+    <p class="sign" id="sign" aria-hidden="true">&#10084;</p>
+  </section>
+
+</main>
+
+<!-- the midnight scene: santa, the door, her, the gift -->
+<div id="scene" class="scene" hidden>
+  <div class="stage">
+    <span class="ground" aria-hidden="true"></span>
+    <span class="spill-floor" aria-hidden="true"></span>
+
+    <div class="house">
+      <span class="roof" aria-hidden="true"></span>
+      <span class="win" aria-hidden="true"></span>
+
+      <div class="doorway">
+        <span class="spill" aria-hidden="true"></span>
+        <div class="who" id="who"></div>
+      </div>
+
+      <div class="door" aria-hidden="true">
+        <span class="panel"></span>
+        <span class="knob"></span>
+      </div>
+      <span class="step" aria-hidden="true"></span>
+    </div>
+    <p class="who-note" id="who-note" hidden>صورتها هنا</p>
+
+    <div class="santa" aria-hidden="true">
+      <svg viewBox="0 0 84 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- boots -->
+        <rect x="23" y="90" width="15" height="21" rx="6" fill="#141019"/>
+        <rect x="46" y="90" width="15" height="21" rx="6" fill="#141019"/>
+        <rect x="19" y="103" width="20" height="8" rx="4" fill="#0d0a12"/>
+        <rect x="45" y="103" width="20" height="8" rx="4" fill="#0d0a12"/>
+        <!-- coat -->
+        <path d="M42 34c15 0 23 11 23 25v18c0 7-5 12-12 12H31c-7 0-12-5-12-12V59c0-14 8-25 23-25Z" fill="#bf3a30"/>
+        <path d="M19 81h46" stroke="#f6f1e6" stroke-width="8" stroke-linecap="round"/>
+        <!-- belt -->
+        <rect x="17" y="62" width="50" height="10" fill="#1b1420"/>
+        <rect x="35" y="60" width="12" height="14" rx="3" fill="#e9cf9a"/>
+        <!-- arms -->
+        <path d="M21 53c-7 5-9 13-8 20" stroke="#bf3a30" stroke-width="12" stroke-linecap="round"/>
+        <path d="M63 53c8 6 10 14 9 21" stroke="#bf3a30" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="13" cy="78" r="6.5" fill="#f6f1e6"/>
+        <circle cx="72" cy="79" r="6.5" fill="#f6f1e6"/>
+        <!-- beard -->
+        <path d="M42 20c12 0 19 9 19 18 0 10-9 16-19 16s-19-6-19-16c0-9 7-18 19-18Z" fill="#f7f2e8"/>
+        <!-- face -->
+        <circle cx="42" cy="29" r="12" fill="#e9b891"/>
+        <circle cx="37" cy="28" r="1.7" fill="#241a20"/>
+        <circle cx="47" cy="28" r="1.7" fill="#241a20"/>
+        <path d="M38 34c2.6 2.6 5.4 2.6 8 0" stroke="#a4532f" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="42" cy="34.5" r="2.6" fill="#e0857f"/>
+        <!-- hat -->
+        <path d="M28 17c1-10 8-16 17-16 7 0 12 5 12 11 0 3-2 5-5 6" fill="#bf3a30"/>
+        <circle cx="57" cy="11" r="5.5" fill="#f6f1e6"/>
+        <rect x="26" y="14" width="33" height="8" rx="4" fill="#f6f1e6"/>
+      </svg>
+    </div>
+
+    <div class="knocks" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="gift" aria-hidden="true">
+      <svg viewBox="0 0 44 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="42" height="30" rx="3" fill="#fdf6e8" stroke="#d8c49a" stroke-width="1.2"/>
+        <path d="M2 3l20 15L42 3" fill="none" stroke="#d8c49a" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M22 14c2.6-3.4 7.4-1.8 7.4 2 0 2.8-4 5.2-7.4 7.4-3.4-2.2-7.4-4.6-7.4-7.4 0-3.8 4.8-5.4 7.4-2Z" fill="#bf3a30"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<button id="music" class="music" type="button" hidden aria-label="الأغنية">
+  <span class="music-dot" aria-hidden="true"></span>
+  <span class="music-text" id="music-text">الأغنية</span>
+</button>
+
+<div id="yt" class="yt" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
